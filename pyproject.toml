@@ -1,0 +1,19 @@
+[project]
+name = "arc-agi-local"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Kaijie Yang", email = "58033474+kjyeung@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "openai>=3.60.0",
+]
+
+[project.scripts]
+arc-agi-local = "arc_agi_local:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
