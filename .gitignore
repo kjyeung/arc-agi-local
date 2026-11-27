@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .env
+environment_files/
+recordings/

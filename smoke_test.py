@@ -17,6 +17,14 @@ for name, rel in DATASETS.items():
         print(f"{name} {split}: {len(tasks)} tasks, e.g. {tasks[0].stem} "
               f"({len(task['train'])} train pairs, {len(task['test'])} test)")
 
+import arc_agi
+from arcengine import GameAction
+
+env = arc_agi.Arcade().make("ls20")  # ARC-AGI-3: downloads the game and runs it locally
+obs = env.step(GameAction.ACTION1)
+print(f"ARC-AGI-3 ls20: actions {[a.name for a in env.action_space]}, "
+      f"state {obs.state.name}, levels {obs.levels_completed}/{obs.win_levels}")
+
 client = OpenAI(base_url=BASE_URL, api_key=API_KEY)
 reply = client.chat.completions.create(
     model=MODEL, messages=[{"role": "user", "content": "Reply with just: ok"}]
