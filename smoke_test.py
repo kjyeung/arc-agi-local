@@ -5,16 +5,17 @@ from pathlib import Path
 
 from openai import OpenAI
 
-DATA = Path(__file__).parent / "data/ARC-AGI/data"
+DATASETS = {"ARC-AGI-1": "data/ARC-AGI/data", "ARC-AGI-2": "data/ARC-AGI-2/data"}
 BASE_URL = os.environ["LLM_BASE_URL"]  # remote OpenAI-compatible server, e.g. http://host:8000/v1
 MODEL = os.environ["LLM_MODEL"]
 API_KEY = os.environ.get("LLM_API_KEY", "none")
 
-for split in ("training", "evaluation"):
-    tasks = list((DATA / split).glob("*.json"))
-    task = json.loads(tasks[0].read_text())
-    print(f"{split}: {len(tasks)} tasks, e.g. {tasks[0].stem} "
-          f"({len(task['train'])} train pairs, {len(task['test'])} test)")
+for name, rel in DATASETS.items():
+    for split in ("training", "evaluation"):
+        tasks = list((Path(__file__).parent / rel / split).glob("*.json"))
+        task = json.loads(tasks[0].read_text())
+        print(f"{name} {split}: {len(tasks)} tasks, e.g. {tasks[0].stem} "
+              f"({len(task['train'])} train pairs, {len(task['test'])} test)")
 
 client = OpenAI(base_url=BASE_URL, api_key=API_KEY)
 reply = client.chat.completions.create(
